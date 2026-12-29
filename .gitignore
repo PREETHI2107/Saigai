@@ -28,3 +28,6 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
+
+# Local secrets (SARVAM_API_KEY). Never commit.
+.env

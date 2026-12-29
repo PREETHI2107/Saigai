@@ -51,6 +51,6 @@
     <!-- Speech output -->
     <string name="tts_tamil_missing">Tamil voice is not installed on this device. Install it in Settings → Text-to-speech.</string>
     <string name="tts_unavailable">Speech output is unavailable on this device.</string>
-    <string name="tts_ready">Speech output ready.</string>
+    <string name="tts_ready">Speech output ready (bundled Tamil/English audio).</string>
     <string name="tts_initialising">Preparing speech output…</string>
 </resources>

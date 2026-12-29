@@ -51,6 +51,6 @@
     <!-- Speech output -->
     <string name="tts_tamil_missing">இந்தச் சாதனத்தில் தமிழ்க் குரல் நிறுவப்படவில்லை. அமைப்புகள் → உரையிலிருந்து பேச்சு என்பதில் நிறுவுங்கள்.</string>
     <string name="tts_unavailable">இந்தச் சாதனத்தில் பேச்சு வெளியீடு இல்லை.</string>
-    <string name="tts_ready">பேச்சு வெளியீடு தயார்.</string>
+    <string name="tts_ready">பேச்சு வெளியீடு தயார் (தமிழ்/ஆங்கில ஆடியோ இணைக்கப்பட்டுள்ளது).</string>
     <string name="tts_initialising">பேச்சு வெளியீடு தயாராகிறது…</string>
 </resources>

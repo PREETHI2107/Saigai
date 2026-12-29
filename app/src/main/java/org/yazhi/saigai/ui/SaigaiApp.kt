@@ -42,7 +42,7 @@ private enum class AppTab { LIVE, CARDS }
 fun SaigaiApp() {
     val context = LocalContext.current
     val phrases = remember { PhraseCatalog.load(context) }
-    val speaker = remember { PhraseSpeaker(context) }
+    val speaker = remember { PhraseSpeaker(context, phrases) }
 
     var languageMode by rememberSaveable { mutableStateOf(LanguageMode.BOTH) }
     var tab by rememberSaveable { mutableStateOf(AppTab.LIVE) }

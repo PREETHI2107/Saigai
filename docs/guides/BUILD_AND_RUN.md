@@ -2,7 +2,7 @@
 
 Status: current
 Owner: Project Lead (Saigai)
-Verified: 2026-11-26 · M1 commit · `assembleDebug` + `lintDebug` executed on JDK 17.0.21.1, SDK 35, Gradle 8.11.1 (wrapper); device checks below remain unexecuted
+Verified: 2026-12-29 · M1 demo build · `assembleDebug` + `testDebugUnitTest` + `lintDebug` executed on JDK 17.0.21.1, SDK 35, Gradle 8.11.1 (wrapper); device checks below remain unexecuted
 Scope: How to produce a debug APK from this tree and what to check on the device. Milestone gates live in the design doc.
 
 ## Prerequisites
@@ -24,6 +24,24 @@ The Gradle 8.11.1 wrapper is committed. Fetch the hand model once, then build:
 python scripts/fetch_hand_model.py    # 7.8 MB, skipped if already present
 ./build-debug.sh                      # Windows: build-debug.bat
 ```
+
+### Regenerating the Sarvam phrase audio (optional)
+
+All 40 clips (`app/src/main/res/raw/phrase_<id>_{ta,en}.mp3`) are committed, so a
+plain clone builds without any API key. Only regenerate them when the phrase
+catalog or voice choice changes:
+
+```bash
+pip install -r requirements.txt
+# add SARVAM_API_KEY=... to .env (git-ignored) or the environment
+python scripts/generate_phrase_audio.py            # skip existing clips
+python scripts/generate_phrase_audio.py --force    # regenerate all 40
+```
+
+Sarvam AI Text-to-Speech (`bulbul:v3`) is used only here, on the developer
+machine. The app plays the bundled MP3s offline and still has no `INTERNET`
+permission; `python scripts/check_m1.py` verifies every clip exists and is MP3,
+and fails if an `sk_` token is committed anywhere.
 
 The wrapper scripts exist because this machine's default `java` is JDK 25, which
 Gradle 8.11.1 cannot run on; they pin JDK 17 for the build only. A plain
@@ -92,13 +110,13 @@ Run these on the baseline 4GB device and record the result in `CONTEXT.md`. Thes
 
 1. **Offline by construction.** Enable airplane mode, force-stop, relaunch. Quick Cards must speak. If anything shows a network error, the manifest has drifted.
 2. **Tamil glyphs.** Open Quick Cards in தமிழ் mode and confirm all five geometries render (no tofu, no detached vowel signs): right-side (`கா கி கீ`), below (`கு டு று`), left-reordered (`கெ கே கை`), two-part (`கொ கோ கௌ`), pulli/conjunct (`க் க்ஷ ஸ்ரீ`). The catalog contains `ஸ்ரீ`-free text, so add a temporary card if you need the conjunct row.
-3. **Tamil TTS voice.** Pick a device without the offline Tamil voice and confirm the red status line appears and audio falls back to English instead of silence. Then install the voice (Settings → Text-to-speech) and confirm இருமொழி/Both speaks Tamil then English in order.
+3. **Tamil audio without a device voice.** Pick a device without the offline Tamil voice: bundled Sarvam clips must still speak Tamil, and the status line must read ready rather than warning about a missing voice.
 4. **Language toggle.** Switch தமிழ் → ஆங்கிலம் → Both and confirm the caption surface and card labels change without a restart, and that a card speaks only the selected language(s).
 5. **Camera permission flow.** Fresh install → Live Bridge shows the rationale and an "Allow camera" button. Deny, confirm Quick Cards still works and "Open settings" appears. Grant from settings, return, tap "Allow camera" again and confirm the panel switches to the M2 placeholder.
 6. **Caption scale.** Captions are 34sp and card labels 20sp by construction; confirm nothing clips at the device's largest font scale (Settings → Display → Font size) and in landscape.
 7. **Live camera.** Grant the camera and confirm the preview shows live frames and `Camera running` appears. Tap `Flip camera`; the preview must switch lens with no crash.
 8. **Hand tracking.** Hold one hand in frame: the panel should change from `No hand in frame.` to `Hands tracked: 1` and draw a 21-point skeleton; the Confidence bar should move. Two hands → `Hands tracked: 2`. This is hand detection only — no phrase is recognised, by design (no trained classifier yet).
-9. **Tamil voice, offline.** Install the Tamil TTS voice first (Settings → Text-to-speech → Install voice data), speak one card in Both mode, then enable airplane mode and repeat. The first Tamil sentence may need a download from the TTS app; after that it must work offline.
+9. **Bundled Tamil audio, offline.** With the phone in airplane mode and no Tamil TTS voice installed, tap a card in தமிழ் / Both mode. The bundled Sarvam clip must play Tamil (then English in Both). Android TTS is only a fallback if a clip is missing.
 
 ## What still owes
 

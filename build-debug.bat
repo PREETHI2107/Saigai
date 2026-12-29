@@ -10,11 +10,12 @@ REM Usage:  build-debug.bat            (debug APK)
 REM         build-debug.bat clean      (wipe build output first, then build)
 
 setlocal
-set "JAVA_HOME=C:\Users\preeb\Yazhi\tools\jdk17\jdk-17.0.21.1+2"
+if not defined SAIGAI_JDK set "SAIGAI_JDK=C:\Users\supri\Yazhi\tools\jdk17\jdk-17.0.21.1+2"
+set "JAVA_HOME=%SAIGAI_JDK%"
 
 if not exist "%JAVA_HOME%\bin\java.exe" (
     echo ERROR: JDK 17 not found at %JAVA_HOME%
-    echo Install Temurin 17 or edit JAVA_HOME in this file.
+    echo Install Temurin 17, or set SAIGAI_JDK to your JDK 17 folder.
     exit /b 1
 )
 

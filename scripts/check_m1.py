@@ -152,6 +152,48 @@ def check_string_references() -> None:
         print(f"note: defined but unreferenced strings: {unused}")
 
 
+def check_phrase_audio(phrases: list[dict]) -> None:
+    """Every phrase must ship a Tamil and English Sarvam-generated clip.
+
+    The clips are produced at build time by scripts/generate_phrase_audio.py and
+    bundled in res/raw, so playback stays offline with no INTERNET permission.
+    """
+    raw_dir = RES / "raw"
+    for phrase in phrases:
+        phrase_id = phrase.get("id", "")
+        stem = phrase_id.replace("-", "_")
+        for lang in ("ta", "en"):
+            path = raw_dir / f"phrase_{stem}_{lang}.mp3"
+            if not path.is_file():
+                fail(f"missing bundled audio clip: {path.relative_to(ROOT)}")
+                continue
+            data = path.read_bytes()
+            check(len(data) > 512, f"audio clip too small: {path.relative_to(ROOT)} ({len(data)} bytes)")
+            check(
+                data.startswith(b"ID3") or (len(data) > 1 and data[0] == 0xFF and (data[1] & 0xE0) == 0xE0),
+                f"audio clip is not MP3: {path.relative_to(ROOT)}",
+            )
+
+
+def check_no_secrets() -> None:
+    """No Sarvam key (or other sk_ token) may appear in source, scripts, or docs."""
+    secret = re.compile(r"sk_[A-Za-z0-9_]{16,}")
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        parts = set(path.relative_to(ROOT).parts)
+        if parts & {".git", ".gradle", "build", "__pycache__"} or path.name == ".env":
+            continue
+        if path.suffix.lower() in {".png", ".jpg", ".webp", ".mp3", ".task", ".jar", ".apk"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if secret.search(text):
+            fail(f"possible secret token in {path.relative_to(ROOT)}")
+
+
 def check_manifest() -> None:
     text = MANIFEST.read_text(encoding="utf-8")
     permissions = manifest_permissions(MANIFEST)
@@ -220,6 +262,8 @@ def main() -> int:
     check_xml()
     check_string_parity()
     phrases = check_catalog()
+    check_phrase_audio(phrases)
+    check_no_secrets()
     check_string_references()
     check_manifest()
     check_merged_manifest()

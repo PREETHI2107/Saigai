@@ -1,0 +1,3 @@
+# Build-time only: used by scripts/generate_phrase_audio.py and scripts/sarvam_chat.py
+# to call Sarvam AI. The Android app itself has no network permission or Python dependency.
+sarvamai>=0.1.52

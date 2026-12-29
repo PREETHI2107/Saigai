@@ -10,10 +10,21 @@
 #         ./build-debug.sh clean    (wipe build output first, then build)
 set -euo pipefail
 
-JDK="${SAIGAI_JDK:-C:/Users/preeb/Yazhi/tools/jdk17/jdk-17.0.21.1+2}"
+JDK="${SAIGAI_JDK:-}"
+if [ -z "$JDK" ]; then
+  for candidate in \
+    "C:/Users/supri/Yazhi/tools/jdk17/jdk-17.0.21.1+2" \
+    "${JAVA_HOME:-}"; do
+    if [ -n "$candidate" ] && [ -x "$candidate/bin/java" ] && \
+      "$candidate/bin/java" -version 2>&1 | grep -q 'version "17\.'; then
+      JDK="$candidate"
+      break
+    fi
+  done
+fi
 
-if [ ! -x "$JDK/bin/java" ]; then
-  echo "ERROR: JDK 17 not found at $JDK"
+if [ -z "$JDK" ] || [ ! -x "$JDK/bin/java" ]; then
+  echo "ERROR: JDK 17 not found."
   echo "Install Temurin 17, or run: SAIGAI_JDK=/path/to/jdk17 ./build-debug.sh"
   exit 1
 fi

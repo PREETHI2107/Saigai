@@ -26,7 +26,7 @@ Scope: Copy-paste answers, links, and the pre-submit checklist for the Sarvam fi
 - **Track:** Open Initiative (confirm against the track you registered for on the hackathon page).
 - **Sarvam products/models used:** Sarvam AI Text-to-Speech — Bulbul v3 (`bulbul:v3`, `ta-IN` + `en-IN`) to pre-generate all 40 bundled phrase audio clips; optional smoke test with Sarvam chat (`sarvam-105b-conversations`) in `scripts/sarvam_chat.py`. Runtime is offline; Sarvam is used at build time.
 - **GitHub repo:** https://github.com/moonknight1025/Saigai (upstream: https://github.com/PREETHI2107/Saigai — the fork carries the latest Sarvam audio build because `moonknight1025` has no push access to upstream)
-- **Live link:** not deployed — native Android app. Add the GitHub Release APK link here if a release is published (see below). Say "Android APK — no web live link" if the form allows.
+- **Live link:** not a web app — native offline Android app. Demo APK: https://github.com/moonknight1025/Saigai/releases/tag/v0.1.0-demo (arm64-v8a, ~52 MB). Say "Android APK — no web live link" if the form requires a URL.
 - **Demo video:** record using [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md), upload (YouTube unlisted or Drive with public view), paste the link.
 
 ### Short description (paste-ready)
@@ -40,7 +40,7 @@ Scope: Copy-paste answers, links, and the pre-submit checklist for the Sarvam fi
 3. **README states:** what it does, how to run it, and which Sarvam products/models are used.
 4. **No API keys or passwords in the code or git history.** Verified: `.env` is git-ignored, `git log --all` has no key, `scripts/check_m1.py` rejects `sk_` tokens.
 5. **Latest build is pushed** to the public default branch (`feat/saigai-demo-ready`) and `python scripts/check_m1.py` passes.
-6. **APK (optional live artifact):** attach `app-arm64-v8a-debug.apk` to a GitHub Release so judges can install it without building.
+6. **APK live artifact:** published at https://github.com/moonknight1025/Saigai/releases/tag/v0.1.0-demo — confirm the link opens in a private window.
 7. **Test account:** not applicable for an offline Android app; note this in the form's live-link field.
 8. **Form team details:** every member's name and email entered (see above for known identities to confirm).
 9. **Submit before Dec 29, 11:59 PM IST.** Do not wait for the last hour.

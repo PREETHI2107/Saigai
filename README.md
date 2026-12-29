@@ -45,6 +45,8 @@ python scripts/check_m1.py           # static checks; no Android SDK needed
 ./build-debug.sh                     # Windows: build-debug.bat; pins JDK 17
 ```
 
+Prebuilt demo APK (arm64 phone, ~52 MB): [v0.1.0-demo release](https://github.com/moonknight1025/Saigai/releases/tag/v0.1.0-demo).
+
 Set `ANDROID_HOME` (or `sdk.dir` in `local.properties`) before building. Then install the phone APK:
 
 ```bash

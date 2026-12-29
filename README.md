@@ -38,7 +38,7 @@ Not built yet: **ISL phrase classification** (needs the uncollected M0 dataset â
 Prerequisites: JDK 17, Android SDK platform 35, Python 3.10+ only if you want to regenerate audio.
 
 ```bash
-git clone https://github.com/PREETHI2107/Saigai.git
+git clone https://github.com/moonknight1025/Saigai.git
 cd Saigai
 python scripts/fetch_hand_model.py   # one-off: 7.8 MB MediaPipe model into assets/
 python scripts/check_m1.py           # static checks; no Android SDK needed

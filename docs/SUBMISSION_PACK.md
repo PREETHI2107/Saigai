@@ -25,7 +25,7 @@ Scope: Copy-paste answers, links, and the pre-submit checklist for the Sarvam fi
 - **One-line pitch:** Offline, on-device Android bridge that turns isolated Indian Sign Language phrases into spoken Tamil and English for hospital and bank counters.
 - **Track:** Open Initiative (confirm against the track you registered for on the hackathon page).
 - **Sarvam products/models used:** Sarvam AI Text-to-Speech — Bulbul v3 (`bulbul:v3`, `ta-IN` + `en-IN`) to pre-generate all 40 bundled phrase audio clips; optional smoke test with Sarvam chat (`sarvam-105b-conversations`) in `scripts/sarvam_chat.py`. Runtime is offline; Sarvam is used at build time.
-- **GitHub repo:** https://github.com/PREETHI2107/Saigai
+- **GitHub repo:** https://github.com/moonknight1025/Saigai (upstream: https://github.com/PREETHI2107/Saigai — the fork carries the latest Sarvam audio build because `moonknight1025` has no push access to upstream)
 - **Live link:** not deployed — native Android app. Add the GitHub Release APK link here if a release is published (see below). Say "Android APK — no web live link" if the form allows.
 - **Demo video:** record using [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md), upload (YouTube unlisted or Drive with public view), paste the link.
 
@@ -36,7 +36,7 @@ Scope: Copy-paste answers, links, and the pre-submit checklist for the Sarvam fi
 ## Pre-submit checks
 
 1. **Demo video is about 2 minutes** and shows the problem, the solution, and the app running (Quick Cards with audio in airplane mode, language toggle, camera + hand landmarks).
-2. **Public repo links open in a private window** — test https://github.com/PREETHI2107/Saigai and its README with no GitHub login.
+2. **Public repo links open in a private window** — test https://github.com/moonknight1025/Saigai and its README with no GitHub login.
 3. **README states:** what it does, how to run it, and which Sarvam products/models are used.
 4. **No API keys or passwords in the code or git history.** Verified: `.env` is git-ignored, `git log --all` has no key, `scripts/check_m1.py` rejects `sk_` tokens.
 5. **Latest build is pushed** to the public default branch (`feat/saigai-demo-ready`) and `python scripts/check_m1.py` passes.
